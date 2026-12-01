@@ -2,17 +2,19 @@
  * Jalali date for typescript | javascript
  *
  * @author Reza Moghaddam [rm1.ir] @rm1dev
- * @version 2.1.6
+ * @version 3.1.0
  */
 interface Date {
     echo(format?: string): string;
     echoFa(format?: string): string;
+    /** Populated when the date is set or its Jalali fields are synchronized. */
     jalali: {
         year: number;
         month: number;
         date: number;
     };
-    isLeapYear(year: number): number;
+    /** Uses the receiver's Gregorian year. */
+    isLeapYear(year?: number): number;
     isJalaliLeapYear(): number;
     realWeekNumber(): number;
     getTimezone(): string;
@@ -22,18 +24,20 @@ interface Date {
     getJalaliMonth(): number;
     getJalaliFullYear(): number;
     jalaliSync(): void;
-    setJalali(year: number, month?: number, date?: number, hours?: number, minutes?: number, seconds?: number): Date | number;
+    setJalali(year?: number, month?: number, date?: number, hours?: number, minutes?: number, seconds?: number): Date | number;
 }
 interface DateConstructor {
     isLeapYear(year: number): number;
     isJalaliLeapYear(year: number | string): number;
     realWeekNumber(string: string | number): number;
-    gregorianToJalali(gy: number, gm: number, gd: number): {
+    /** Uses zero-based months in the input and result. */
+    gregorianToJalali(gy: number | string, gm: number | string, gd: number | string): {
         year: number;
         month: number;
         date: number;
     };
-    jalaliToGregorian(jy: number, jm: number, jd: number): {
+    /** Uses zero-based months in the input and result. */
+    jalaliToGregorian(jy: number | string, jm: number | string, jd: number | string): {
         year: number;
         month: number;
         date: number;
@@ -43,7 +47,7 @@ interface DateConstructor {
 interface NumberConstructor {
     ziroPad(number: number): string;
     toEnglishWords(number: number | string): string;
-    toPersianWords(number: number | string): string;
+    toPersianWords(number: number | string, counter?: boolean): string;
 }
 interface Number {
     ziroPad(): string;

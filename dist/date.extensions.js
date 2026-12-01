@@ -3,7 +3,7 @@
  * Jalali date for typescript | javascript
  *
  * @author Reza Moghaddam [rm1.ir] @rm1dev
- * @version 2.1.6
+ * @version 3.1.0
  */
 String.prototype.cut = function (left, right, withBoth) {
     if (withBoth === void 0) { withBoth = false; }
@@ -58,97 +58,193 @@ var jalaliMonths = [
     { long: "مهر", short: "مه‍" }, { long: "آبان", short: "آب‍" }, { long: "آذر", short: "آذر" },
     { long: "دی", short: "دی" }, { long: "بهمن", short: "به‍" }, { long: "اسفند", short: "اس‍" }
 ], jalaliSeasons = [{ long: "بهار", short: "به‍" }, { long: "تابستان", short: "تا" }, { long: "پاییز", short: "پا" }, { long: "زمستان", short: "زم‍" }], jalaliWeeks = [{ long: "شنبه", short: "شن‍" }, { long: "یکشنبه", short: "یک" }, { long: "دوشنبه", short: "دو" }, { long: "سه‌شنبه", short: "سه" }, { long: "چهارشنبه", short: "چه‍" }, { long: "پنج‌شنبه", short: "پن‍" }, { long: "جمعه", short: "جم‍" }], monthNames = [{ long: "January", short: "Jan" }, { long: "February", short: "Feb" }, { long: "March", short: "Mar" }, { long: "April", short: "Apr" }, { long: "May", short: "May" }, { long: "June", short: "Jun" }, { long: "July", short: "Jul" }, { long: "August", short: "Aug" }, { long: "September", short: "Sep" }, { long: "October", short: "Oct" }, { long: "November", short: "Nov" }, { long: "December", short: "Dec" }], seasonNames = [{ long: "Spring", short: "Spr" }, { long: "Summer", short: "Sum" }, { long: "Fall", short: "Fal" }, { long: "Winter", short: "Win" }], weekNames = [{ long: "Sunday", short: "Sun" }, { long: "Monday", short: "Mon" }, { long: "Tuesday", short: "Tue" }, { long: "Wednesday", short: "Wed" }, { long: "Thursday", short: "Thu" }, { long: "Friday", short: "Fri" }, { long: "Saturday", short: "Sat" }];
-Date.jalaliToGregorian = function (jy, jm, jd) {
-    var _a;
-    _a = [parseInt(String.trnumToEn(jy)), parseInt(String.trnumToEn(jm)) + 1, parseInt(String.trnumToEn(jd))], jy = _a[0], jm = _a[1], jd = _a[2];
-    var gy = (jy <= 979) ? 621 : 1600;
-    jy -= (jy <= 979) ? 0 : 979;
-    var days = (365 * jy) + ((Math.trunc(jy / 33)) * 8) + (Math.trunc(((jy % 33) + 3) / 4)) + 78 + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
-    gy += 400 * (Math.trunc(days / 146097));
-    days %= 146097;
-    if (days > 36524) {
-        gy += 100 * (Math.trunc(--days / 36524));
-        days %= 36524;
-        if (days >= 365)
-            days++;
+(function () {
+    var MS_PER_DAY = 86400000;
+    var DAYS_PER_GREGORIAN_CYCLE = 146097;
+    var DAYS_PER_JALALI_CYCLE = 12053;
+    var MIN_JALALI_YEAR = 1300;
+    var MAX_JALALI_YEAR = 1478;
+    var GREGORIAN_MONTH_LENGTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    function gregorianDay(year, month, day) {
+        // A Gregorian 400-year cycle repeats exactly. Keep Date's UTC calculation
+        // inside a single cycle so the date conversion is independent of TimeClip.
+        var cycles = Math.floor((year - 2000) / 400);
+        var yearInCycle = year - cycles * 400;
+        if (month < 1 || month > 12)
+            return NaN;
+        var firstOfMonth = new Date(0).setUTCFullYear(yearInCycle, month - 1, 1) / MS_PER_DAY;
+        return firstOfMonth + cycles * DAYS_PER_GREGORIAN_CYCLE + day - 1;
     }
-    gy += 4 * (Math.trunc((days) / 1461));
-    days %= 1461;
-    gy += Math.trunc((days - 1) / 365);
-    if (days > 365)
-        days = (days - 1) % 365;
-    var gd = days + 1;
-    var months = [0, 31, ((gy % 4 == 0 && gy % 100 != 0) || (gy % 400 == 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    var i;
-    for (i in months) {
-        if (gd <= months[i])
-            break;
-        gd -= months[i];
+    function gregorianFromDay(serial) {
+        var cycles = Math.floor(serial / DAYS_PER_GREGORIAN_CYCLE);
+        var utc = new Date((serial - cycles * DAYS_PER_GREGORIAN_CYCLE) * MS_PER_DAY);
+        return {
+            year: utc.getUTCFullYear() + cycles * 400,
+            month: utc.getUTCMonth() + 1,
+            day: utc.getUTCDate(),
+        };
     }
-    var gm = parseInt(i) - 1;
-    return { year: gy, month: gm, date: gd };
-};
-Date.gregorianToJalali = function (gy, gm, gd) {
-    var _a;
-    _a = [parseInt(String.trnumToEn(gy)), parseInt(String.trnumToEn(gm)) + 1, parseInt(String.trnumToEn(gd))], gy = _a[0], gm = _a[1], gd = _a[2];
-    var g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
-    var jy = (gy <= 1600) ? 0 : 979;
-    gy -= (gy <= 1600) ? 621 : 1600;
-    var gy2 = (gm > 2) ? (gy + 1) : gy;
-    var days = (365 * gy) + (Math.trunc((gy2 + 3) / 4)) - (Math.trunc((gy2 + 99) / 100)) + (Math.trunc((gy2 + 399) / 400)) - 80 + gd + g_d_m[gm - 1];
-    jy += 33 * (Math.trunc(days / 12053));
-    days %= 12053;
-    jy += 4 * (Math.trunc(days / 1461));
-    days %= 1461;
-    jy += Math.trunc((days - 1) / 365);
-    if (days > 365)
-        days = (days - 1) % 365;
-    var jm = (days < 186) ? 1 + Math.trunc(days / 31) : 7 + Math.trunc((days - 186) / 30);
-    var jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
-    return { year: jy, month: --jm, date: jd };
-};
-Date.parseJalali = function (string) {
-    string = string.trnumToEn();
-    var dateTime = Date.parse(string);
-    if (Number.isNaN(dateTime)) {
-        return NaN;
+    function jalaliLeapDaysBefore(year) {
+        // Extend the library's modern 33-year phase as a proleptic arithmetic calendar.
+        var elapsed = year - 1210;
+        var cycles = Math.floor(elapsed / 33);
+        var yearsInCycle = elapsed - cycles * 33;
+        return 8 * cycles + Math.floor((yearsInCycle + 3) / 4);
     }
-    else if (dateTime > 0) {
-        return dateTime;
+    var FIRST_JALALI_DAY = gregorianDay(1921, 3, 21);
+    var FIRST_JALALI_LEAP_COUNT = jalaliLeapDaysBefore(MIN_JALALI_YEAR);
+    function jalaliYearStart(year) {
+        return FIRST_JALALI_DAY + (year - MIN_JALALI_YEAR) * 365
+            + jalaliLeapDaysBefore(year) - FIRST_JALALI_LEAP_COUNT;
     }
-    else {
-        var match = /^(\d|\d\d|\d\d\d\d)(?:([-\/])(\d{1,2})(?:\2(\d|\d\d|\d\d\d\d))?)?(([ T])(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?(Z|([+-])(\d{2})(?::?(\d{2}))?)?)?$/.exec(string);
+    var END_JALALI_DAY = jalaliYearStart(MAX_JALALI_YEAR + 1);
+    function inRange(value, min, max) {
+        return typeof value === 'number' && value >= min && value <= max && Math.floor(value) === value;
+    }
+    function gregorianLeap(year) {
+        return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+    }
+    function jalaliLeap(year) {
+        return jalaliYearStart(year + 1) - jalaliYearStart(year) === 366;
+    }
+    function isGregorianLeapYear(year) {
+        if (!inRange(year, 1, 9999))
+            throw new RangeError('Gregorian year must be an integer in 1..9999');
+        return gregorianLeap(year);
+    }
+    function isJalaliLeapYear(year) {
+        if (!inRange(year, MIN_JALALI_YEAR, MAX_JALALI_YEAR)) {
+            throw new RangeError('Jalali year must be an integer in 1300..1478');
+        }
+        return jalaliLeap(year);
+    }
+    function jalaliDay(year, month, day) {
+        var startOfMonth = month <= 6 ? (month - 1) * 31 : 186 + (month - 7) * 30;
+        return jalaliYearStart(year) + startOfMonth + day - 1;
+    }
+    function jalaliFromDay(serial) {
+        var cycles = Math.floor((serial - FIRST_JALALI_DAY) / DAYS_PER_JALALI_CYCLE);
+        var cycleYear = MIN_JALALI_YEAR + cycles * 33;
+        var candidateYear = cycleYear + Math.floor((serial - jalaliYearStart(cycleYear)) / 365);
+        var year = serial < jalaliYearStart(candidateYear) ? candidateYear - 1 : candidateYear;
+        var dayOfYear = serial - jalaliYearStart(year);
+        if (dayOfYear < 186) {
+            return { year: year, month: Math.floor(dayOfYear / 31) + 1, day: dayOfYear % 31 + 1 };
+        }
+        var remaining = dayOfYear - 186;
+        return { year: year, month: Math.floor(remaining / 30) + 7, day: remaining % 30 + 1 };
+    }
+    function civilDay(date, calendar) {
+        if (date === null || typeof date !== 'object')
+            return NaN;
+        var year = date.year, month = date.month, day = date.day;
+        if (calendar === 'gregorian') {
+            if (!inRange(year, 1, 9999) || !inRange(month, 1, 12))
+                return NaN;
+            var length_1 = month === 2 && gregorianLeap(year) ? 29 : GREGORIAN_MONTH_LENGTHS[month - 1];
+            return inRange(day, 1, length_1) ? gregorianDay(year, month, day) : NaN;
+        }
+        if (!inRange(year, MIN_JALALI_YEAR, MAX_JALALI_YEAR) || !inRange(month, 1, 12))
+            return NaN;
+        var length = month <= 6 ? 31 : month === 12 && !jalaliLeap(year) ? 29 : 30;
+        return inRange(day, 1, length) ? jalaliDay(year, month, day) : NaN;
+    }
+    /** Convert a one-based Jalali date in 1300..1478 to a Gregorian civil date. */
+    function toGregorian(date) {
+        var serial = civilDay(date, 'jalali');
+        if (isNaN(serial))
+            throw new RangeError('Invalid or unsupported Jalali date');
+        return gregorianFromDay(serial);
+    }
+    /** Convert a one-based Gregorian date in 1921-03-21..2100-03-20 to Jalali. */
+    function toJalali(date) {
+        var serial = civilDay(date, 'gregorian');
+        if (isNaN(serial) || serial < FIRST_JALALI_DAY || serial >= END_JALALI_DAY) {
+            throw new RangeError('Invalid Gregorian date or date outside the Jalali conversion interval');
+        }
+        return jalaliFromDay(serial);
+    }
+    var DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?(?:Z|([+-])(\d{2}):(\d{2})))?$/;
+    /** Parse a complete date or explicitly zoned date-time to epoch milliseconds. */
+    function parseDate(input, calendar) {
+        if (typeof input !== 'string' || (calendar !== 'jalali' && calendar !== 'gregorian'))
+            return NaN;
+        var normalized = input.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, function (digit) {
+            var code = digit.charCodeAt(0);
+            return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660);
+        });
+        var match = DATE_PATTERN.exec(normalized);
         if (!match)
             return NaN;
-        var date = [];
-        date.separator = match[2];
-        date.delimiter = match[6];
-        date.year = +match[1];
-        date.month = +(match[3]) - 1 || 0;
-        date.date = +match[4] || 1;
-        date.hours = +match[7] || 0;
-        date.minutes = +match[8] || 0;
-        date.seconds = +match[9] || 0;
-        date.milliSeconds = +('0.' + (match[10] || '0')) * 1000;
-        date.isISO = (date.separator != '/') && (date.delimiter != ' ');
-        date.timeZone = match[11];
-        date.isNonLocal = date.isISO && (date.timeZone || !match[5]);
-        date.timeZoneOffset = (match[12] == '-' ? -1 : 1) * ((+match[13] || 0) * 60 + (+match[14] || 0));
-        var gdt = Date.jalaliToGregorian(date.year, date.month, date.date);
-        var gd = new Date(gdt.year, gdt.month, gdt.date, date.hours, date.minutes, date.seconds, date.milliSeconds);
-        if (date.isNonLocal) {
-            gd.setUTCMinutes(gd.getUTCMinutes() - gd.getTimezoneOffset() + date.timeZoneOffset);
-        }
-        return gd.getTime();
+        var year = match[1], month = match[2], day = match[3], _a = match[4], hour = _a === void 0 ? '0' : _a, _b = match[5], minute = _b === void 0 ? '0' : _b, _c = match[6], second = _c === void 0 ? '0' : _c, _d = match[7], fraction = _d === void 0 ? '' : _d, sign = match[8], _e = match[9], offsetHour = _e === void 0 ? '0' : _e, _f = match[10], offsetMinute = _f === void 0 ? '0' : _f;
+        var hours = Number(hour);
+        var minutes = Number(minute);
+        var seconds = Number(second);
+        var offsetHours = Number(offsetHour);
+        var offsetMinutes = Number(offsetMinute);
+        if (hours > 23 || minutes > 59 || seconds > 59 || offsetHours > 23 || offsetMinutes > 59)
+            return NaN;
+        var serial = civilDay({ year: Number(year), month: Number(month), day: Number(day) }, calendar);
+        var offset = (sign === '-' ? -1 : 1) * (offsetHours * 60 + offsetMinutes);
+        var millis = Number((fraction + '000').slice(0, 3));
+        return serial * MS_PER_DAY + ((hours * 60 + minutes - offset) * 60 + seconds) * 1000 + millis;
     }
-};
-Date.isLeapYear = function (year) {
-    return (((year % 4 == 0) && (year % 100 != 0)) || (year % 400 == 0)) ? 1 : 0;
-};
-Date.isJalaliLeapYear = function (year) {
-    var yn = typeof year == "number" ? year : parseInt(year);
-    return (yn % 33 % 4 - 1 == Math.floor(yn % 33 * .05)) ? 1 : 0;
-};
+    // END SHARED CALENDAR
+    // Adapt the shared calendar to the legacy zero-based, permissive inputs.
+    Date.jalaliToGregorian = function (year, month, day) {
+        var serial = jalaliDay(parseInt(String.trnumToEn(year)), parseInt(String.trnumToEn(month)) + 1, parseInt(String.trnumToEn(day)));
+        var date = gregorianFromDay(serial);
+        // The former month search fell through to December for a NaN day.
+        return { year: date.year, month: isNaN(serial) ? 11 : date.month - 1, date: date.day };
+    };
+    Date.gregorianToJalali = function (year, month, day) {
+        var serial = gregorianDay(parseInt(String.trnumToEn(year)), parseInt(String.trnumToEn(month)) + 1, parseInt(String.trnumToEn(day)));
+        var date = jalaliFromDay(serial);
+        return { year: date.year, month: date.month - 1, date: date.day };
+    };
+    Date.parseJalali = function (string) {
+        string = string.trnumToEn();
+        var dateTime = Date.parse(string);
+        if (Number.isNaN(dateTime)) {
+            return NaN;
+        }
+        else if (dateTime > 0) {
+            return dateTime;
+        }
+        else {
+            var match = /^(\d|\d\d|\d\d\d\d)(?:([-\/])(\d{1,2})(?:\2(\d|\d\d|\d\d\d\d))?)?(([ T])(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?(Z|([+-])(\d{2})(?::?(\d{2}))?)?)?$/.exec(string);
+            if (!match)
+                return NaN;
+            var date = [];
+            date.separator = match[2];
+            date.delimiter = match[6];
+            date.year = +match[1];
+            date.month = +(match[3]) - 1 || 0;
+            date.date = +match[4] || 1;
+            date.hours = +match[7] || 0;
+            date.minutes = +match[8] || 0;
+            date.seconds = +match[9] || 0;
+            date.milliSeconds = +('0.' + (match[10] || '0')) * 1000;
+            date.isISO = (date.separator != '/') && (date.delimiter != ' ');
+            date.timeZone = match[11];
+            date.isNonLocal = date.isISO && (date.timeZone || !match[5]);
+            date.timeZoneOffset = (match[12] == '-' ? -1 : 1) * ((+match[13] || 0) * 60 + (+match[14] || 0));
+            var gdt = Date.jalaliToGregorian(date.year, date.month, date.date);
+            var gd = new Date(gdt.year, gdt.month, gdt.date, date.hours, date.minutes, date.seconds, date.milliSeconds);
+            if (date.isNonLocal) {
+                gd.setUTCMinutes(gd.getUTCMinutes() - gd.getTimezoneOffset() + date.timeZoneOffset);
+            }
+            return gd.getTime();
+        }
+    };
+    Date.isLeapYear = function (year) {
+        return gregorianLeap(year) ? 1 : 0;
+    };
+    Date.isJalaliLeapYear = function (year) {
+        var numericYear = typeof year === 'number' ? year : parseInt(year);
+        return Math.floor(numericYear) === numericYear && jalaliLeap(numericYear) ? 1 : 0;
+    };
+})();
 Date.realWeekNumber = function (weekNumber) {
     weekNumber = parseInt(String(weekNumber));
     return weekNumber == 6 ? 0 : weekNumber + 1;

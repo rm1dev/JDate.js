@@ -9,7 +9,7 @@
     <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/github/license/moghaddam24/JDate.js" alt="Licence"></a>
 </p>
 
-# Typescript | Javascript JDate Class ;)
+# JDate.js
 
 ## Installation
     npm i jdate.js
@@ -23,7 +23,7 @@
     console.log("Normal format: " + date.echo("Y/m/d"));
     console.log("Jalali format: " + date.echoFa("Y/m/d"));
 
-### ECMAScript
+### CommonJS
     require('jdate.js');
 
     let date = new Date();
@@ -44,7 +44,8 @@
 
 ## new Date()
 
-Now with new Date() creates a new gregorian and jalali date object with the current date and time:
+Loading the package adds methods to the native `Date` constructor and prototype.
+The `jalali` property is populated by the date extensions when they synchronize or set the Jalali date.
 
     var date = new Date();
     console.log( date.echoFa() );
@@ -52,7 +53,7 @@ Now with new Date() creates a new gregorian and jalali date object with the curr
     console.log( date );
     
     ~~>    شنبه، 25 دی 1400 - 19:22:22
-    ~~>    Saturday January 15 2022 - 19:22:22
+    ~~>    Sunday January 15 2022 - 19:22:22
     ~~>    Sat Jan 15 2022 19:22:22 GMT+0330 (Iran Standard Time)
     
 
@@ -63,7 +64,11 @@ Now with new Date() creates a new gregorian and jalali date object with the curr
     console.log( date.echo("l، j F Y - H:i:s") );
     
     ~~>     جمعه، 13 اردیبهشت 1398 - 10:33:30
-    ~~>     Friday، 3 May 2019 - 10:33:30
+    ~~>     Saturday، 3 May 2019 - 10:33:30
+
+The English weekday names in `echo` are shifted by one day in the legacy formatter.
+This also affects the default English format. The numeric `w` and `W` examples below
+describe their existing values.
 
 ## Format guide
 <table width="100%">
@@ -89,29 +94,40 @@ Now with new Date() creates a new gregorian and jalali date object with the curr
     <tr><td>n</td><td>Numeric representation of a month, without leading zeros</td><td>1-12</td><td>2</td></tr>
     <tr><td>s</td><td>Seconds, with leading zeros</td><td>00-59</td><td>03</td></tr>
     <tr><td>t</td><td>Number of days in the given month</td><td>0-31</td><td>28</td></tr>
-    <tr><td>u</td><td>Millisecond</td><td>000000</td><td>28</td></tr>
+    <tr><td>u</td><td>Milliseconds without zero padding</td><td>0–999</td><td>28</td></tr>
     <tr><td>v</td><td>Short year display in letters</td><td>یک-نهصد و نود و نه</td><td>نود و هشت | چهارصد و دو</td></tr>
-    <tr><td>w</td><td>Numeric representation of the day of the week (First day of week is: 0)</td><td>0-6</td><td>6</td></tr>
-    <tr><td>W</td><td>Numeric representation of the day of the week (Javascript default, Like new Date().getDay())</td><td>1-0</td><td>6</td></tr>
+    <tr><td>w</td><td>Weekday with Saturday as 0 in both formatters</td><td>0–6</td><td>6</td></tr>
+    <tr><td>W</td><td>Weekday with Sunday as 0 in echo, and Saturday as 0 in echoFa</td><td>0–6</td><td>6</td></tr>
     <tr><td>y</td><td>A two or three digit representation of a year</td><td>1-999</td><td>98 | 402</td></tr>
     <tr><td>A</td><td>Before noon and afternoon</td><td>بعد از ظهر - قبل از ظهر</td><td>قبل از ظهر</td></tr>
-    <tr><td>D</td><td>Persian ordinal suffix for the day of the month, 2 characters</td><td>شن‍ - جم‍</td><td>سه</td></tr>
+    <tr><td>D</td><td>Abbreviated weekday name</td><td>شن‍ - جم‍</td><td>سه</td></tr>
     <tr><td>F</td><td>A full textual representation of a month</td><td>فروردین - اسفند</td><td>اردیبهشت</td></tr>
-    <tr><td>G</td><td>24-hour format of an hour without leading zeros</td><td>0-24</td><td>3</td></tr>
-    <tr><td>H</td><td>24-hour format of an hour with leading zeros</td><td>00-24</td><td>03</td></tr>
-    <tr><td>J</td><td>Day of the month</td><td>یک-سی و یک</td><td>سیزده</td></tr>
+    <tr><td>G</td><td>24-hour format of an hour without leading zeros</td><td>0–23</td><td>3</td></tr>
+    <tr><td>H</td><td>24-hour format of an hour with leading zeros</td><td>00–23</td><td>03</td></tr>
+    <tr><td>J</td><td>Day of the month in words</td><td>یک-سی و یک</td><td>سیزده</td></tr>
     <tr><td>L</td><td>Whether it’s a leap year</td><td>0-1</td><td>1</td></tr>
     <tr><td>M</td><td>A short textual representation of a month, two letters</td><td>فر-اس‍</td><td>ار</td></tr>
-    <tr><td>O</td><td>Difference to Greenwich time (GMT) in hours</td><td>-1200 - +1400</td><td>+0330</td></tr>
+    <tr><td>O</td><td>Local offset from GMT in hours and minutes</td><td>-1200 to +1400</td><td>+0330</td></tr>
     <tr><td>V</td><td>Full year display in letters</td><td>صفر-...</td><td>یک هزار و سیصد و نود و هشت</td></tr>
     <tr><td>Y</td><td>A full numeric representation of a year, 4 digits</td><td>0-...</td><td>1398</td></tr>
     </tbody>
 </table>
 
+Both formatters use local time. At midnight, `g` and `h` yield `0` and `00`.
+Numeric tokens in `echoFa` use Latin digits. Use `text.trnumToFa()` when
+you want Persian digits. The legacy formatters interpret supported Latin letters
+as tokens without an escape syntax, remove braces and ASCII commas, and throw for
+an invalid `Date`.
 
 ## Date.parseJalali(...)
 
-You can parse specified shamsi or gregorian date from valid date string to convert it to milliseconds.
+`Date.parseJalali` returns epoch milliseconds and uses the host's `Date.parse`
+to select how to interpret the input. The following examples use
+`Asia/Tehran`. In other zones, slash-delimited dates and local date-times can
+produce different timestamps. The legacy heuristic can reinterpret Gregorian
+dates at or before the Unix epoch as Jalali, and its Jalali branch can apply
+the opposite sign to an explicit offset. For new input with an explicit
+calendar, use the optional core parser below.
 
     Date.parseJalali("1399");                    ~~> 1584662400000 ~~> 1399/01/01 - 03:30:00
     Date.parseJalali("1399/02");                 ~~> 1587324600000 ~~> 1399/02/01 - 00:00:00
@@ -125,7 +141,9 @@ You can parse specified shamsi or gregorian date from valid date string to conve
 
 ## Get Jalali Date Methods
 
-These methods can be used for getting information from a date object as a jalali date:
+These methods read dates and times from a native `Date`. Methods whose names
+include `Jalali` are extensions, as is `getTimezone`. The time getters and
+`getTimezoneOffset` are native JavaScript methods.
 <table width="100%">
     <thead>
     <tr>
@@ -135,7 +153,7 @@ These methods can be used for getting information from a date object as a jalali
     </thead>
     <tbody>
     <tr><td>getJalaliDate()</td><td>Get the day as a number (1-31)</td></tr>
-    <tr><td>getJalaliDay()</td><td>Get the weekday as a number (sat:1, sun:2, ..., fri: 0)</td></tr>
+    <tr><td>getJalaliDay()</td><td>Get the weekday as a number (Saturday is 0, Friday is 6)</td></tr>
     <tr><td>getJalaliFullYear()</td><td>Get the year as a four digit number (yyyy)</td></tr>
     <tr><td>getJalaliShortYear()</td><td>Get the year as a two or three digit number (yy | yyy)</td></tr>
     <tr><td>getHours()</td><td>Get the hour (0-23)</td></tr>
@@ -144,7 +162,7 @@ These methods can be used for getting information from a date object as a jalali
     <tr><td>getJalaliMonth()</td><td>Get the month as a number (0-11)</td></tr>
     <tr><td>getSeconds()</td><td>Get the second (0-59)</td></tr>
     <tr><td>getTime()</td><td>Get the time (milliseconds)</td></tr>
-    <tr><td>getTimezone()</td><td>Difference to Greenwich time (GMT) in hours</td></tr>
+    <tr><td>getTimezone()</td><td>Local offset from GMT as a string such as +0330</td></tr>
     <tr><td>getTimezoneOffset()</td><td>Difference between UTC and Local Time</td></tr>
     <tr><td>isJalaliLeapYear()</td><td>Whether it’s a leap year (0-1)</td></tr>
     </tbody>
@@ -152,7 +170,16 @@ These methods can be used for getting information from a date object as a jalali
 
 ## Set Jalali Date Methods
 
-These methods can be used for set jalali date values (years, months, days, hours, minutes, seconds, milliseconds) for a date object:
+`setJalali` takes a zero-based month, mutates the receiver, and returns it.
+With exactly three arguments it uses the native `setFullYear`, which
+normally preserves local time and milliseconds. With one or more arguments
+in the other forms, it defaults omitted time fields to zero and sets
+milliseconds to zero. An argument passed explicitly as `undefined` still
+counts toward the arity. With no arguments it returns `NaN`.
+
+The `jalali` property can hold stale fields after a native setter. Call
+`jalaliSync()` or one of the Jalali year, month, or date getters to refresh it.
+The remaining setters in the table are native JavaScript methods.
 
 <table width="100%">
     <thead>
@@ -170,6 +197,80 @@ These methods can be used for set jalali date values (years, months, days, hours
     <tr><td>setTime(ms)</td><td>Set the time (milliseconds)</td></tr>
     </tbody>
 </table>
+
+## Legacy helpers
+
+- `Date.jalaliToGregorian(year, month, date)` and
+  `Date.gregorianToJalali(year, month, date)` use zero-based months in their
+  arguments and in the returned `{year, month, date}` objects.
+  Both directions and the leap-year query share the same day-count arithmetic.
+  Historical Jalali dates are calculated by extending the modern 33-year cycle
+  backwards as a proleptic model. Corrected historical results can differ
+  from earlier releases.
+- `Date.isLeapYear(year)` and `Date.isJalaliLeapYear(year)` return the numbers
+  `0` and `1`. The instance versions use the instance's year.
+  `Date.realWeekNumber(index)` converts a `getDay()` index to Saturday-first
+  numbering. `date.realWeekNumber()` does this for the receiver.
+- `String.trnumToFa(value)` converts Latin digits to Persian digits.
+  `String.trnumToEn(value)` converts Persian and Arabic-Indic digits to
+  Latin digits. Both have instance forms. `text.cut(left, right, withBoth)`
+  extracts between delimiters case-insensitively and can include the delimiters.
+- `Number.ziroPad(number)` and `number.ziroPad()` add a leading zero for
+  values below 10. `Number.toEnglishWords` and `Number.toPersianWords` supply
+  the legacy formatter's number words.
+- `Array.chunk(array, size)` splits a value that supports `slice` into
+  chunks. Use a positive integer for `size`. With a nonempty array and
+  size zero, the legacy function fails to terminate.
+
+## Optional calendar core
+
+Import `jdate.js/core.js` to use the pure API without registering the legacy
+extensions. In CommonJS, use `require('jdate.js/core.js')`.
+
+```ts
+import { toGregorian, toJalali, parseDate } from 'jdate.js/core.js';
+
+toGregorian({ year: 1403, month: 1, day: 1 }); // { year: 2024, month: 3, day: 20 }
+toJalali({ year: 2024, month: 3, day: 20 });    // { year: 1403, month: 1, day: 1 }
+parseDate('۱۴۰۳-۰۱-۰۱T03:30+03:30', 'jalali'); // 1710892800000
+```
+
+- Conversion uses integer, one-based `{year, month, day}` fields. The
+  supported interval is Jalali 1300–1478 inclusive, equivalent to
+  Gregorian 1921-03-21 through 2100-03-20. The arithmetic is checked against
+  published calendars for recent Nowruz and Esfand boundaries.
+- `isJalaliLeapYear(year)` returns a boolean within 1300–1478.
+  `isGregorianLeapYear(year)` returns a boolean within 1–9999. Conversion
+  and leap-year methods throw `RangeError` on invalid or unsupported input.
+- `parseDate(text, calendar)` requires `'jalali'` or `'gregorian'` and
+  returns epoch milliseconds, or `NaN` for invalid input. It accepts a
+  date-only `YYYY-MM-DD` at UTC midnight, or a date-time with
+  `THH:mm`, optional seconds, and a required `Z` or `±HH:mm` offset.
+  Seconds can include one to three fractional digits. Offsets range
+  through `±23:59`. Gregorian parsing accepts years `0001`–`9999`.
+  Jalali parsing uses the conversion interval. Persian and Arabic-Indic
+  digits are accepted. Partial dates, local times without offsets and
+  named time zones are outside the grammar.
+
+## Development
+
+```sh
+npm ci
+npm run build
+npm run typecheck
+npm run check:dist
+npm test
+npx --no-install playwright-core install chromium
+npm run test:browser
+```
+
+The compatibility tests check the packed artifact and run timestamp fixtures
+in UTC, Tehran, New York and Kathmandu. Set `JDATE_CHROME_PATH` to use an
+installed Chrome executable for the browser test.
+
+`date.extensions.ts` contains the shared calendar source. The build emits the
+legacy scripts and their declarations in `dist/`, and emits the optional
+`core.js` and `core.d.ts` from the same calendar code.
 
 ## License
 
