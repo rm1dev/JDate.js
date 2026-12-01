@@ -37,6 +37,7 @@ test('npm tarball preserves the legacy entry points and adds an isolated core en
     for (const name of [
       ...entries, 'LICENSE', 'CODE_OF_CONDUCT.md', 'README.md',
       'examples/JDate.html', 'examples/example.ts', 'examples/logo.png',
+      'examples/coverage.js', 'examples/jdate-core.js', 'examples/playground.css', 'examples/playground.js',
       'gulpfile.js', 'tsconfig.json', 'package.json',
     ]) {
       assert.ok(files.includes(name), `missing ${name}`);

@@ -1,315 +1,183 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="Reza Moghaddam">
-    <meta name="generator" content="Reza Moghaddam">
-    <title>JS JDate Examples</title>
-
-    <!-- Bootstrap core CSS -->
-    <link href="https://getbootstrap.com/docs/4.4/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Favicons -->
-    <link rel="apple-touch-icon" href="https://getbootstrap.com/docs/4.4/assets/img/favicons/apple-touch-icon.png" sizes="180x180">
-    <link rel="icon" href="https://getbootstrap.com/docs/4.4/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="https://getbootstrap.com/docs/4.4/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
-    <link rel="manifest" href="https://getbootstrap.com/docs/4.4/assets/img/favicons/manifest.json">
-    <link rel="mask-icon" href="https://getbootstrap.com/docs/4.4/assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
-    <link rel="icon" href="https://getbootstrap.com/docs/4.4/assets/img/favicons/favicon.ico">
-    <meta name="msapplication-config" content="https://getbootstrap.com/docs/4.4/assets/img/favicons/browserconfig.xml">
-    <meta name="theme-color" content="#563d7c">
-
-    <script src="../dist/date.extensions.js"></script>
-
-    <style>
-        .bd-placeholder-img {
-            font-size: 1.125rem;
-            text-anchor: middle;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        @media (min-width: 768px) {
-            .bd-placeholder-img-lg {
-                font-size: 3.5rem;
-            }
-        }
-        pre {
-            white-space: pre-line;
-        }
-        .hljs{
-            background: #e9ecef !important;
-        }
-        div.example-result{
-            background: #c9e9ef;
-            min-height: 25px;
-            padding: 8px;
-            margin-bottom: 10px;
-        }
-        div.example-result::before{
-            content: "Result:";
-            position: absolute;
-            margin-top: -26px;
-            left: 15px;
-            background: #c9e9ef;
-            display: block;
-            padding: 2px 46px 2px 21px;
-            border-radius: 0 27px 0 0;
-            font-weight: bold;
-            color: #1f6673;
-            direction: ltr;
-        }
-
-        table.table-format tr td:first-child{
-            text-align: center;
-        }
-    </style>
-    <!-- Custom styles for this template -->
-    <link href="https://getbootstrap.com/docs/4.4/examples/jumbotron/jumbotron.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert Jalali and Gregorian dates and verify calendar boundaries with JDate.js.">
+  <meta name="theme-color" content="#141119">
+  <title>Calendar Playground · JDate.js</title>
+  <link rel="stylesheet" href="playground.css">
+  <script defer src="jdate-core.js"></script>
+  <script defer src="../dist/date.extensions.js"></script>
+  <script defer src="coverage.js"></script>
+  <script defer src="playground.js"></script>
 </head>
 <body>
-<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
-    <a class="navbar-brand" href="https://rm1.ir">JDate</a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-        <ul class="navbar-nav mr-auto">
-            <li class="nav-item active">
-                <a class="nav-link" href="/">Home <span class="sr-only">(current)</span></a>
-            </li>
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="https://getbootstrap.com#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Language</a>
-                <div class="dropdown-menu" aria-labelledby="dropdown01">
-                    <a class="dropdown-item" href="#">English</a>
-                    <a class="dropdown-item" href="#">Persian</a>
-                </div>
-            </li>
-        </ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true"></span>JDate<span class="brand-suffix">.js</span></a>
+      <nav aria-label="Page">
+        <a href="#explorer">Playground</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#api">API examples</a>
+      </nav>
+      <a class="button button-outline github" href="https://github.com/rm1dev/JDate.js">GitHub <span aria-hidden="true">↗</span></a>
     </div>
-</nav>
+  </header>
 
-<main role="main">
-
-    <!-- Main jumbotron for a primary marketing message or call to action -->
-    <div class="jumbotron">
-        <div class="container">
-            <h1 class="display-3">Javascript JDate Class ;)</h1>
-            <p></p>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Calendar <em>Playground.</em></h1>
+        <p>Convert Jalali and Gregorian dates, explore calendar boundaries, and run tests in your browser.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#explorer">Explore dates <span aria-hidden="true">↓</span></a>
+          <a class="button button-outline" href="#runner">Run tests <span aria-hidden="true">↘</span></a>
         </div>
+      </div>
+      <div class="hero-art" id="calendar-art"></div>
+    </section>
+
+    <dl class="range-strip" aria-label="Strict conversion range">
+      <div><dt>Jalali range</dt><dd>1300-01-01 <span>→</span> 1478-12-30</dd></div>
+      <div><dt>Gregorian range</dt><dd>1921-03-21 <span>→</span> 2100-03-20</dd></div>
+      <div><dt>Civil days in range</dt><dd id="day-count">65,379</dd></div>
+    </dl>
+
+    <div class="workspace">
+      <section class="panel" id="explorer" aria-labelledby="explorer-title">
+        <header class="panel-head">
+          <span class="section-icon icon-explore" aria-hidden="true">⇄</span>
+          <div>
+            <h2 id="explorer-title">Date explorer</h2>
+            <p>Convert a civil date or parse a timestamp.</p>
+          </div>
+        </header>
+        <form id="explorer-form">
+          <div class="form-controls">
+            <fieldset>
+              <legend>Input calendar</legend>
+              <div class="segmented">
+                <label><input type="radio" name="calendar" value="jalali" checked><span>Jalali</span></label>
+                <label><input type="radio" name="calendar" value="gregorian"><span>Gregorian</span></label>
+              </div>
+            </fieldset>
+            <label class="operation-label" for="operation">Operation
+              <select id="operation" name="operation">
+                <option value="convert">Convert date</option>
+                <option value="parse">Parse timestamp</option>
+              </select>
+            </label>
+          </div>
+          <label for="date-input">Date input</label>
+          <div class="input-row">
+            <input id="date-input" name="date" type="text" value="1403-01-01" dir="ltr"
+              spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="date-hint">
+            <button type="submit" class="button button-primary" id="submit-date">Convert <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="date-hint" class="hint">YYYY-MM-DD · Persian and Arabic-Indic digits accepted</p>
+        </form>
+        <div id="explorer-result" class="result" aria-live="polite" aria-atomic="true"></div>
+        <div class="quick-picks">
+          <h3>Try a date</h3>
+          <div id="presets" class="pills"></div>
+        </div>
+      </section>
+
+      <section class="panel runner" id="runner" aria-labelledby="runner-title">
+        <header class="panel-head">
+          <span class="section-icon icon-tests" aria-hidden="true">✓</span>
+          <div>
+            <h2 id="runner-title">Test runner</h2>
+            <p>Check expected dates, timestamps, and errors.</p>
+          </div>
+          <button type="button" class="button button-primary" id="run-tests">Run all <span aria-hidden="true">▷</span></button>
+        </header>
+        <div id="test-summary" class="status-line" role="status"></div>
+        <div id="filters" class="pills filters" role="group" aria-label="Filter test cases"></div>
+        <div id="test-list" class="test-list" role="region" aria-label="Test cases" tabindex="0"></div>
+      </section>
     </div>
 
-    <div class="container">
-        <!-- Example row of columns -->
-        <div class="row">
-            <div class="col-md-12">
-                <h2>new Date()</h2>
-                <p>Now with <u>new Date()</u> creates a new gregorian and <strong>jalali</strong> date object with the <strong>current date and time</strong>:</p>
-            </div>
-            <div class="col-md-12">
-                <pre>
-                    <code class="language-js">
-                        var date = new Date();
-                        console.log( date.echoFa() );
-                        console.log( date.echo() );
-                        console.log( date );
-                    </code>
-                </pre>
-            </div>
-            <div class="col-md-12">
-                <div id="example-1" class="example-result"></div>
-            </div>
-            <script>
-                var date = new Date();
-                document.getElementById("example-1").innerHTML = date.echoFa();
-                document.getElementById("example-1").innerHTML += '<br>' + date.echo();
-                document.getElementById("example-1").innerHTML += '<br>' + date;
-            </script>
-        </div>
+    <section id="coverage" class="section-block" aria-labelledby="coverage-title">
+      <div class="section-heading">
+        <h2 id="coverage-title">Date coverage</h2>
+        <p>Round-trip every supported civil date and inspect the limits of each operation.</p>
+      </div>
+      <div class="coverage-grid">
+        <article class="panel sweep">
+          <h3>Full-range round trip</h3>
+          <p>Walk the Gregorian interval one UTC day at a time, convert each date to Jalali, and compare the converted-back date.</p>
+          <div class="sweep-actions">
+            <button class="button button-primary" type="button" id="run-sweep">Sweep all dates <span aria-hidden="true">→</span></button>
+            <progress id="sweep-progress" value="0" max="65379" aria-label="Civil dates checked"></progress>
+          </div>
+          <p class="sweep-status" id="sweep-status" role="status">65,379 dates ready to check.</p>
+        </article>
+        <article class="panel limits">
+          <h3>What each operation accepts</h3>
+          <dl>
+            <div><dt>Conversion</dt><dd>One-based civil dates within the interval above.</dd></div>
+            <div><dt>Strict parsing</dt><dd>Jalali dates in the conversion interval and Gregorian years 0001–9999. Date-only input starts at UTC midnight. Times require Z or a numeric offset.</dd></div>
+            <div><dt>Legacy Date methods</dt><dd>Formatting and setters use browser-local time. The legacy parser follows the host’s date parsing rules.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
 
-        <hr>
+    <section id="api" class="section-block" aria-labelledby="api-title">
+      <div class="section-heading">
+        <h2 id="api-title">API examples</h2>
+        <p>Try the same strict calendar operations and the original Date extensions.</p>
+      </div>
+      <div class="api-grid">
+        <article class="panel code-panel">
+          <h3>Strict calendar core</h3>
+          <pre><code>import { toGregorian, parseDate } from 'jdate.js/core.js';
 
-        <div class="row">
-            <div class="col-md-12">
-                <h2>new JDate(...).echo</h2>
-                <p></p>
-            </div>
-            <div class="col-md-12">
-                <pre>
-                    <code class="language-js">
-                        var date = new Date(2019, 4, 3, 10, 33, 30, 0);
-                        console.log( date.echoFa("l، j F Y - H:i:s") );
-                        console.log( date.echo("l، j F Y - H:i:s") );
-                    </code>
-                </pre>
-                <div id="example-6" class="example-result text-left" style="direction: rtl; text-align: right"></div>
-                <script>
-                    var date = new Date(2019, 4, 3, 10, 33, 30, 0);
-                    document.getElementById("example-6").innerHTML = date.echoFa("l، j F Y - H:i:s");
-                    document.getElementById("example-6").innerHTML += "<br>" + date.echo("l، j F Y - H:i:s");
-                </script>
-            </div>
+toGregorian({ year: 1403, month: 1, day: 1 });
+<span>// { year: 2024, month: 3, day: 20 }</span>
 
-            <div class="col-md-12 table-responsive">
-                <table class="table table-bordered table-striped table-sm table-hover table-format">
-                    <thead>
-                    <tr>
-                        <td width="72">Character</td>
-                        <td>Description</td>
-                        <td>Range</td>
-                        <td>Example</td>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr><td>a</td><td>Before noon and afternoon</td><td>ق.ظ - ب.ظ</td><td>ق.ظ</td></tr>
-                    <tr><td>b</td><td>Numeric representation of a season, without leading zeros</td><td>0-3</td><td>1</td></tr>
-                    <tr><td>d</td><td>Day of the month, 2 digits with leading zeros</td><td>01-31</td><td>13</td></tr>
-                    <tr><td>f</td><td>Season name</td><td>بهار-زمستان</td><td>بهار</td></tr>
-                    <tr><td>g</td><td>12-hour format of an hour without leading zeros</td><td>0-12</td><td>11</td></tr>
-                    <tr><td>h</td><td>12-hour format of an hour with leading zeros</td><td>00-12</td><td>03</td></tr>
-                    <tr><td>i</td><td>Minutes with leading zeros</td><td>00-59</td><td>13</td></tr>
-                    <tr><td>j</td><td>Day of the month without leading zeros</td><td>1-31</td><td>4</td></tr>
-                    <tr><td>l</td><td>A full textual representation of the day of the week</td><td>شنبه-جمعه</td><td>یکشنبه</td></tr>
-                    <tr><td>m</td><td>Numeric representation of a month, with leading zeros</td><td>01-12</td><td>02</td></tr>
-                    <tr><td>n</td><td>Numeric representation of a month, without leading zeros</td><td>1-12</td><td>2</td></tr>
-                    <tr><td>s</td><td>Seconds, with leading zeros</td><td>00-59</td><td>03</td></tr>
-                    <tr><td>t</td><td>Number of days in the given month</td><td>0-31</td><td>28</td></tr>
-                    <tr><td>u</td><td>Millisecond</td><td>000000</td><td>28</td></tr>
-                    <tr><td>v</td><td>Short year display in letters</td><td>یک-نهصد و نود و نه</td><td>نود و هشت | چهارصد و دو</td></tr>
-                    <tr><td>w</td><td>Numeric representation of the day of the week</td><td>0-6</td><td>6</td></tr>
-                    <tr><td>y</td><td>A two or three digit representation of a year</td><td>1-999</td><td>98 | 402</td></tr>
-                    <tr><td>A</td><td>Before noon and afternoon</td><td>بعد از ظهر - قبل از ظهر</td><td>قبل از ظهر</td></tr>
-                    <tr><td>D</td><td>Persian ordinal suffix for the day of the month, 2 characters</td><td>شن‍ - جم‍</td><td>سه</td></tr>
-                    <tr><td>F</td><td>A full textual representation of a month</td><td>فروردین - اسفند</td><td>اردیبهشت</td></tr>
-                    <tr><td>G</td><td>24-hour format of an hour without leading zeros</td><td>0-24</td><td>3</td></tr>
-                    <tr><td>H</td><td>24-hour format of an hour with leading zeros</td><td>00-24</td><td>03</td></tr>
-                    <tr><td>J</td><td>Day of the month</td><td>یک-سی و یک</td><td>سیزده</td></tr>
-                    <tr><td>L</td><td>Whether it’s a leap year</td><td>0-1</td><td>1</td></tr>
-                    <tr><td>M</td><td>A short textual representation of a month, two letters</td><td>فر-اس‍</td><td>ار</td></tr>
-                    <tr><td>O</td><td>Difference to Greenwich time (GMT) in hours</td><td>-1200 - +1400</td><td>+0330</td></tr>
-                    <tr><td>V</td><td>Full year display in letters</td><td>صفر-...</td><td>یک هزار و سیصد و نود و هشت</td></tr>
-                    <tr><td>Y</td><td>A full numeric representation of a year, 4 digits</td><td>0-...</td><td>1398</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+parseDate('۱۴۰۳-۰۱-۰۱T03:30+03:30', 'jalali');
+<span>// 1710892800000</span></code></pre>
+          <h3 class="example-heading">Legacy setters and getters</h3>
+          <pre><code>import 'jdate.js';
 
-        <hr>
+const date = new Date();
+date.setJalali(1403, 0, 1, 13, 30, 0);
+date.getJalaliMonth(); <span>// 0 (Farvardin)</span>
+date.getJalaliDate();  <span>// 1</span></code></pre>
+        </article>
+        <article class="panel code-panel format-panel">
+          <h3>Legacy formatting</h3>
+          <pre><code>import 'jdate.js';
 
-        <div class="row">
-            <div class="col-md-12">
-                <h2>JDate.parse(...)</h2>
-                <p>You can parse <strong>specified shamsi or gregorian date </strong> from valid date string to convert it to milliseconds.</p>
-            </div>
+const date = new Date(2024, 2, 20, 13, 30);
+date.echoFa('Y/m/d H:i:s');
+date.echo('Y/m/d H:i:s');</code></pre>
+          <label for="format-input">Try a format</label>
+          <input id="format-input" type="text" value="Y/m/d H:i:s" spellcheck="false" autocomplete="off">
+          <dl class="format-results" aria-live="polite">
+            <div><dt>echoFa()</dt><dd id="format-jalali" dir="auto"></dd></div>
+            <div><dt>echo()</dt><dd id="format-gregorian" dir="auto"></dd></div>
+          </dl>
+          <details class="token-reference">
+            <summary>Format token reference</summary>
+            <dl id="format-tokens"></dl>
+          </details>
+        </article>
+      </div>
+      <p class="more-api">See the <a href="https://github.com/rm1dev/JDate.js#readme">API documentation</a> for Jalali getters, setters, and legacy helpers.</p>
+    </section>
+    <noscript><p class="error">Enable JavaScript to use the date explorer and run the date tests.</p></noscript>
+  </main>
 
-            <div class="col-md-6">
-                <pre>
-                    <code class="language-js">
-                        Date.parseJalali("1399")
-                        Date.parseJalali("1399/02")
-                        Date.parseJalali("1399/02/13")
-                        Date.parseJalali("1399/02/13 03:14:30")
-                        Date.parseJalali("2019/05/03 01:02:03")
-                        new Date(
-                        &nbsp;&nbsp;Date.parseJalali("1993/05/03 03:01:03")
-                        ).echoFa("Y/m/d - H:i:s")
-                    </code>
-                </pre>
-            </div>
-            <div class="col-md-6">
-                <div id="example-7" class="example-result"></div>
-                <script>
-                    document.getElementById("example-7").innerHTML += Date.parseJalali("1399") + " ~~>  " + new Date( Date.parseJalali("1399") ).echoFa("Y/m/d - H:i:s") + "<br>";
-                    document.getElementById("example-7").innerHTML += Date.parseJalali("1399/02") + " ~~>  " + new Date( Date.parseJalali("1399/02") ).echoFa("Y/m/d - H:i:s") + "<br>";
-                    document.getElementById("example-7").innerHTML += Date.parseJalali("1399/02/13") + " ~~>  " + new Date( Date.parseJalali("1399/02/13") ).echoFa("Y/m/d - H:i:s") + "<br>";
-                    document.getElementById("example-7").innerHTML += Date.parseJalali("1399/02/13 03:14:30") + " ~~>  " + new Date( Date.parseJalali("1399/02/13 03:14:30") ).echoFa("Y/m/d - H:i:s") + "<br>";
-                    document.getElementById("example-7").innerHTML += Date.parseJalali("2019/05/03 01:02:03") + " ~~>  " + new Date( Date.parseJalali("2019/05/03 01:02:03") ).echoFa("Y/m/d - H:i:s") + "<br>";
-                    document.getElementById("example-7").innerHTML += new Date( Date.parseJalali("1993/05/03 03:01:03") ).echoFa("Y/m/d - H:i:s") + "<br><br>";
-                </script>
-            </div>
-        </div>
-
-        <hr>
-
-        <div class="row">
-            <div class="col-md-12">
-                <h2>Get Jalali Date Methods</h2>
-                <p>These methods can be used for getting information from a date object as a jalali date:</p>
-            </div>
-
-            <div class="col-md-12 table-responsive">
-                <table class="table table-bordered table-striped table-sm table-hover">
-                    <thead>
-                    <tr>
-                        <td>Method</td>
-                        <td>Description</td>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr><td>getJalaliDate()</td><td>Get the day as a number (1-31)</td></tr>
-                    <tr><td>getJalaliDay()</td><td>Get the weekday as a number (0-6)</td></tr>
-                    <tr><td>getJalaliFullYear()</td><td>Get the year as a four digit number (yyyy)</td></tr>
-                    <tr><td>getJalaliShortYear()</td><td>Get the year as a two or three digit number (yy | yyy)</td></tr>
-                    <tr><td>getHours()</td><td>Get the hour (0-23)</td></tr>
-                    <tr><td>getMilliseconds()</td><td>Get the millisecond (0-999)</td></tr>
-                    <tr><td>getMinutes()</td><td>Get the minute (0-59)</td></tr>
-                    <tr><td>getJalaliMonth()</td><td>Get the month as a number (0-11)</td></tr>
-                    <tr><td>getSeconds()</td><td>Get the second (0-59)</td></tr>
-                    <tr><td>getTime()</td><td>Get the time (milliseconds)</td></tr>
-                    <tr><td>getTimezone()</td><td>Difference to Greenwich time (GMT) in hours</td></tr>
-                    <tr><td>getTimezoneOffset()</td><td>Difference between UTC and Local Time</td></tr>
-                    <tr><td>isJalaliLeapYear()</td><td>Whether it’s a leap year (0-1)</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <hr>
-
-        <div class="row">
-            <div class="col-md-12">
-                <h2>Set Jalali Date Methods</h2>
-                <p>These methods can be used for set jalali date values (years, months, days, hours, minutes, seconds, milliseconds) for a date object:</p>
-            </div>
-
-            <div class="col-md-12 table-responsive">
-                <table class="table table-bordered table-striped table-sm table-hover">
-                    <thead>
-                    <tr>
-                        <td>Method</td>
-                        <td>Description</td>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr><td>setJalali(year, [month, date, hours, minutes, seconds])</td><td>Set jalali date</td></tr>
-<!--                    <tr><td>setDate(date)</td><td>Set the day as a number (1-31)</td></tr>-->
-<!--                    <tr><td>setMonth(month, date)</td><td>Set the month (0-11)</td></tr>-->
-<!--                    <tr><td>setFullYear(year, month, date)</td><td>Set the year (optionally month and day)</td></tr>-->
-                    <tr><td>setHours(hours, min, sec, ms)</td><td>Set the hour (0-23)</td></tr>
-                    <tr><td>setMilliseconds(ms)</td><td>Set the milliseconds (0-999)</td></tr>
-                    <tr><td>setMinutes(min, sec, ms)</td><td>Set the minutes (0-59)</td></tr>
-                    <tr><td>setSeconds(sec, ms)</td><td>Set the seconds (0-59)</td></tr>
-                    <tr><td>setTime(ms)</td><td>Set the time (milliseconds)</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-    </div> <!-- /container -->
-
-</main>
-
-<footer class="container">
-    <p>&copy; Company 2019-2020</p>
-</footer>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/styles/tomorrow.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
-<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
-<script>window.jQuery || document.write('<script src="https://getbootstrap.com/docs/4.4/assets/js/vendor/jquery.slim.min.js"><\/script>')</script><script src="https://getbootstrap.com/docs/4.4/dist/js/bootstrap.bundle.min.js" integrity="sha384-6khuMg9gaYr5AxOqhkVIODVIvm9ynTT5J4V1cfthmT+emCG6yVmEZsRHdxlotUnm" crossorigin="anonymous"></script></body>
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true"></span>JDate<span class="brand-suffix">.js</span></a>
+      <a href="https://github.com/rm1dev/JDate.js/blob/master/LICENSE">MIT License</a>
+    </div>
+  </footer>
+</body>
 </html>

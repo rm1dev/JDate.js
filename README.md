@@ -14,6 +14,20 @@
 ## Installation
     npm i jdate.js
 
+## Calendar playground
+
+Open [examples/JDate.html](examples/JDate.html) from a local checkout or the
+installed package. The playground runs offline in a modern browser, with a
+system font fallback when the Vazirmatn CDN is unavailable. Convert
+Jalali and Gregorian dates, parse timestamps, inspect expected and actual
+results for individual cases, or sweep all 65,379 supported civil dates.
+
+To run the TypeScript example from a checkout after `npm ci`:
+
+```sh
+npm exec -- esbuild examples/example.ts --bundle --platform=node | node
+```
+
 ## Usage
 ### Typescript
     import 'jdate.js';
@@ -270,7 +284,7 @@ installed Chrome executable for the browser test.
 
 `date.extensions.ts` contains the shared calendar source. The build emits the
 legacy scripts and their declarations in `dist/`, and emits the optional
-`core.js` and `core.d.ts` from the same calendar code.
+`core.js`, `core.d.ts`, and the playground's browser bundle from the same calendar code.
 
 ## License
 
